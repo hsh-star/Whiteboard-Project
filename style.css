@@ -1,0 +1,72 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+body { background-color: #f4f6f9; overflow: hidden; height: 100vh; position: relative; touch-action: none; } 
+
+#canvasWrapper { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
+
+/* الشريط العلوي وتأثير الإخفاء */
+.top-bar { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.95); padding: 10px 20px; border-radius: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 10px; z-index: 100; backdrop-filter: blur(5px); transition: transform 0.4s ease, opacity 0.4s ease; }
+.top-bar.hidden-top { transform: translate(-50%, -150%); opacity: 0; pointer-events: none; }
+
+.actions-control { display: flex; align-items: center; gap: 8px; }
+.action-btn { background: #f5f6f8; border: none; padding: 8px 12px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.2s; font-size: 14px;}
+.action-btn:hover { background: #e2e6ea; }
+.danger { color: #e74c3c; }
+.divider-vertical { width: 1px; height: 25px; background: #ccc; margin: 0 5px; }
+.record-btn { background: #e74c3c; color: white; border: none; padding: 8px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+.mobile-menu-btn { display: none; }
+
+.panel { position: absolute; top: 80px; background: rgba(255, 255, 255, 0.98); width: 280px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); display: flex; flex-direction: column; z-index: 100; max-height: 85vh; overflow-y: auto; transition: transform 0.4s ease, opacity 0.4s ease; }
+.right-panel { right: 20px; }
+.left-panel { left: 20px; }
+.panel.hidden-right { transform: translateX(120%); opacity: 0; pointer-events: none; }
+.panel.hidden-left { transform: translateX(-120%); opacity: 0; pointer-events: none; }
+
+.panel-header { padding: 15px; background: #fafbfc; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.panel-header h3 { font-size: 16px; color: #333; margin: 0; }
+.close-btn { background: none; border: none; font-size: 16px; cursor: pointer; color: #999; transition: 0.2s; }
+.close-btn:hover { color: #e74c3c; }
+
+/* أزرار استرجاع اللوحات */
+.toggle-btn { position: absolute; top: 80px; background: #fff; padding: 10px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid #ddd; cursor: pointer; font-weight: bold; color: #333; z-index: 90; display: none; }
+.right-toggle { right: 20px; }
+.left-toggle { left: 20px; }
+.top-toggle { top: 15px; left: 50%; transform: translateX(-50%); border-radius: 20px; } /* زر الشريط العلوي العائم */
+
+.panel-content { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+.section-title { font-size: 13px; font-weight: 700; color: #777; margin-top: 5px; }
+.panel-divider { border: 0; height: 1px; background: #eee; margin: 5px 0; }
+
+.tools-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-btn { flex: 1; min-width: 45%; padding: 8px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; text-align: center; }
+.tool-btn.active { background: #e3f2fd; color: #1565c0; border-color: #90caf9; }
+.dropdown { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ccc; font-weight: bold; cursor: pointer; }
+
+.colors-palette { display: flex; gap: 8px; flex-wrap: wrap; }
+.color-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #ddd; cursor: pointer; }
+.color-circle.active-color { border-color: #333; transform: scale(1.1); box-shadow: 0 0 0 2px white inset; }
+.custom-color-picker { width: 32px; height: 32px; border: none; border-radius: 50%; cursor: pointer; padding: 0; }
+
+.slider { width: 100%; cursor: pointer; }
+.full-btn { display: block; width: 100%; padding: 10px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; text-align: center; cursor: pointer; font-weight: bold; color: #333; }
+.quran-btn { background: #196f3d; color: white; border-color: #145a32; }
+
+.grid-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.grid-btn { padding: 8px; border: 1px solid #ccc; border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; }
+.grid-btn.active-grid { background: #2196f3; color: white; }
+
+.pdf-controls { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.95); padding: 10px 20px; border-radius: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 15px; z-index: 100; backdrop-filter: blur(5px); }
+.pdf-controls.hidden { display: none; }
+.pdf-btn { background: #f0f2f5; border: none; padding: 5px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; transition: 0.2s; }
+.pdf-btn:hover { background: #e2e6ea; }
+.danger-text { color: #e74c3c; }
+.pdf-title { font-weight: bold; color: #1565c0; font-size: 14px; min-width: 80px; text-align: center; }
+
+@media (max-width: 768px) {
+    .top-bar { top: 5px; width: 98%; padding: 8px 5px; flex-wrap: wrap; justify-content: center; }
+    .mobile-menu-btn { display: block; }
+    .panel { top: 120px; width: 90%; left: 5%; right: 5%; max-height: 70vh; }
+    .right-panel { z-index: 101; }
+    .left-panel { z-index: 102; display: none; } 
+    .panel.show-mobile { display: flex; }
+    .pdf-controls { width: 95%; gap: 5px; padding: 10px 5px; }
+}

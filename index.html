@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سبورتي التفاعلية الشاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+<body>
+
+    <button class="toggle-btn right-toggle" id="openRightPanel">🧰 أدوات الشرح</button>
+    <button class="toggle-btn left-toggle" id="openLeftPanel">⚙️ الإعدادات</button>
+    <button class="toggle-btn top-toggle" id="openTopBar">🔽 إظهار الشريط العلوي</button> <header class="top-bar" id="mainTopBar">
+        <button class="close-btn" id="closeTopBar" title="إخفاء الشريط">✖</button> <div class="actions-control">
+            <button class="action-btn" id="undoBtn" title="تراجع">↩️</button>
+            <button class="action-btn" id="redoBtn" title="إعادة">↪️</button>
+            <div class="divider-vertical"></div>
+            <button class="action-btn" id="zoomInBtn" title="تكبير">➕🔍</button>
+            <button class="action-btn" id="zoomOutBtn" title="تصغير">➖🔍</button>
+        </div>
+        <div class="divider-vertical"></div>
+        <div class="actions-control">
+            <button class="action-btn danger" id="clearBtn" title="مسح الكل">🗑️ مسح</button>
+            <button class="record-btn" id="recordBtn">🔴 تسجيل الشرح</button>
+            <button class="action-btn mobile-menu-btn" id="mobileMenuBtn">⚙️</button>
+        </div>
+    </header>
+
+    <aside class="panel right-panel" id="rightPanel">
+        <div class="panel-header">
+            <h3>أدوات الشرح</h3>
+            <button class="close-btn" id="closeRightBtn">✖</button>
+        </div>
+        <div class="panel-content">
+            <div class="tools-grid">
+                <button class="tool-btn" data-tool="pan" title="تحريك السبورة">🖐️ تحريك</button>
+                <button class="tool-btn" data-tool="select" title="تحديد">🖱️ تحديد</button>
+                <button class="tool-btn active" data-tool="pen" title="قلم الرسم">✏️ قلم</button>
+                <button class="tool-btn" data-tool="laser" title="مؤشر الليزر">🔦 ليزر</button>
+                <button class="tool-btn" data-tool="eraser-normal" title="ممحاة عادية">🧽 ممحاة</button>
+                <button class="tool-btn" data-tool="text" title="نص">✍️ نص</button>
+            </div>
+            <hr class="panel-divider">
+            <div class="tools-grid">
+                <select id="shapeSelector" class="dropdown tool-dropdown">
+                    <option value="none">📐 إدراج شكل / سهم</option>
+                    <option value="arrow">↗️ سهم توضيحي</option>
+                    <option value="rect">🔲 مربع</option>
+                    <option value="circle">⭕ دائرة</option>
+                </select>
+                <select id="stampSelector" class="dropdown tool-dropdown">
+                    <option value="none">💮 أختام التقييم</option>
+                    <option value="✔️">✔️ علامة صح</option>
+                    <option value="❌">❌ علامة خطأ</option>
+                    <option value="أحسنت">🌟 أحسنت</option>
+                    <option value="ممتاز">🥇 ممتاز</option>
+                </select>
+                <select id="celebrationSelector" class="dropdown tool-dropdown">
+                    <option value="none">🎉 تفاعلات بصرية</option>
+                    <option value="confetti">🎊 مفرقعات</option>
+                    <option value="balloons">🎈 بالونات</option>
+                    <option value="applause">👏 تصفيق</option>
+                </select>
+            </div>
+            <hr class="panel-divider">
+            <p class="section-title">لون القلم / الخط</p>
+            <div class="colors-palette" id="toolColors">
+                <button class="color-circle active-color" style="background:#000000" data-color="#000000"></button>
+                <button class="color-circle" style="background:#ffffff" data-color="#ffffff"></button>
+                <button class="color-circle" style="background:#e74c3c" data-color="#e74c3c"></button>
+                <button class="color-circle" style="background:#3498db" data-color="#3498db"></button>
+                <button class="color-circle" style="background:#2ecc71" data-color="#2ecc71"></button>
+                <button class="color-circle" style="background:#f1c40f" data-color="#f1c40f"></button>
+                <input type="color" id="customColor" class="custom-color-picker" value="#9b59b6">
+            </div>
+            <p class="section-title">حجم القلم: <span id="sizeVal">4</span>px</p>
+            <input type="range" id="brushSize" min="1" max="50" value="4" class="slider">
+        </div>
+    </aside>
+
+    <aside class="panel left-panel" id="leftPanel">
+        <div class="panel-header">
+            <h3>إعدادات السبورة</h3>
+            <button class="close-btn" id="closeLeftBtn">✖</button>
+        </div>
+        <div class="panel-content">
+            <p class="section-title">لون الخلفية</p>
+            <div class="colors-palette" id="boardColors">
+                <button class="color-circle" style="background:#ffffff" data-bg="#ffffff"></button>
+                <button class="color-circle" style="background:#fdf6e3" data-bg="#fdf6e3"></button>
+                <button class="color-circle" style="background:#1e1e1e" data-bg="#1e1e1e"></button>
+                <button class="color-circle" style="background:#196f3d" data-bg="#196f3d"></button>
+            </div>
+            <p class="section-title">تخطيط الشبكة</p>
+            <div class="grid-options">
+                <button class="grid-btn active-grid" data-grid="plain">سادة</button>
+                <button class="grid-btn" data-grid="lines">مسطر</button>
+                <button class="grid-btn" data-grid="squares">بياني</button>
+            </div>
+            <hr class="panel-divider">
+            <p class="section-title">استيراد وسائط</p>
+            <label class="full-btn">🖼️ إدراج صورة <input type="file" id="imageUpload" accept="image/*" hidden></label>
+            <label class="full-btn">📄 شرح ملف PDF <input type="file" id="pdfUpload" accept="application/pdf" hidden></label>
+            <button class="full-btn" id="ytBtn">🎥 إدراج فيديو يوتيوب</button>
+            <button class="full-btn quran-btn" id="quranBtn">📖 استخراج آيات</button>
+        </div>
+    </aside>
+
+    <div id="canvasWrapper">
+        <canvas id="whiteboard"></canvas>
+    </div>
+
+    <div id="pdfControls" class="pdf-controls hidden">
+        <button id="closePdfBtn" class="pdf-btn danger-text">✖ إغلاق الـ PDF</button>
+        <button id="nextPdfBtn" class="pdf-btn">▶ التالي</button>
+        <span id="pdfPageIndicator" class="pdf-title">صفحة 1 / 1</span>
+        <button id="prevPdfBtn" class="pdf-btn">◀ السابق</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
